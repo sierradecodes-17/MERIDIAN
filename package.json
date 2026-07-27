@@ -1,0 +1,14 @@
+{
+  "name": "meridian-travel-server",
+  "version": "1.0.0",
+  "description": "Minimal Express backend for the MERIDIAN travel website contact form and newsletter.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

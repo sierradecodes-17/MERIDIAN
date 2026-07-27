@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERIDIAN — Travel Beyond the Line</title>
+<meta name="description" content="MERIDIAN Travel — curated journeys, boarding-pass style trip planning, and handpicked destinations across the globe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">✈</span>
+      <span class="brand-text">MERIDIAN</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#destinations" class="nav-link">Destinations</a>
+      <a href="#packages" class="nav-link">Packages</a>
+      <a href="#offers" class="nav-link">Offers</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <a href="#packages" class="btn btn-ticket nav-cta">
+      <span>Book Now</span>
+      <span class="ticket-arrow">→</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow mono">LAT 27.9881° N &nbsp;·&nbsp; LONG 86.9250° E &nbsp;·&nbsp; EST. 2016</p>
+    <h1 class="hero-title">Every coordinate<br>tells a story.</h1>
+    <p class="hero-sub">MERIDIAN plans journeys the way a good boarding pass reads — precise, unglamorous on paper, and the beginning of something enormous. Pick your line of longitude.</p>
+
+    <form class="search-bar" id="searchForm">
+      <div class="search-field">
+        <label for="searchDest">Destination</label>
+        <input type="text" id="searchDest" list="destList" placeholder="Bali, Kyoto, Santorini…">
+        <datalist id="destList"></datalist>
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label for="searchDate">Depart</label>
+        <input type="date" id="searchDate">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label for="searchTravelers">Travelers</label>
+        <select id="searchTravelers">
+          <option>1 Traveler</option>
+          <option selected>2 Travelers</option>
+          <option>3 Travelers</option>
+          <option>4+ Travelers</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary search-submit">Search Flights</button>
+    </form>
+
+    <div class="hero-stats">
+      <div><span class="stat-num" data-count="42">0</span><span class="stat-label">Countries</span></div>
+      <div><span class="stat-num" data-count="118">0</span><span class="stat-label">Itineraries</span></div>
+      <div><span class="stat-num" data-count="9600">0</span><span class="stat-label">Travelers flown</span></div>
+    </div>
+  </div>
+
+  <button class="scroll-cue" id="scrollCue" aria-label="Scroll to destinations">
+    <span class="scroll-cue-line"></span> Scroll
+  </button>
+</section>
+
+<!-- ===================== POPULAR DESTINATIONS ===================== -->
+<section class="section destinations" id="destinations">
+  <div class="section-head">
+    <p class="eyebrow mono">// 01 — DESTINATIONS</p>
+    <h2>Popular this season</h2>
+    <p class="section-sub">Filter by the kind of ground you want under your feet.</p>
+  </div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="beach">Coast &amp; Beach</button>
+    <button class="filter-chip" data-filter="mountain">Mountain</button>
+    <button class="filter-chip" data-filter="culture">Culture</button>
+    <button class="filter-chip" data-filter="adventure">Adventure</button>
+  </div>
+
+  <div class="dest-grid" id="destGrid"></div>
+</section>
+
+<!-- ===================== PACKAGES ===================== -->
+<section class="section packages" id="packages">
+  <div class="section-head">
+    <p class="eyebrow mono">// 02 — ITINERARIES</p>
+    <h2>Travel packages</h2>
+    <p class="section-sub">Each ticket below is a full itinerary — tap the stub to open the manifest.</p>
+  </div>
+
+  <div class="pkg-grid" id="pkgGrid"></div>
+</section>
+
+<!-- ===================== FEATURED OFFERS ===================== -->
+<section class="section offers" id="offers">
+  <div class="section-head light">
+    <p class="eyebrow mono">// 03 — LAST CALL</p>
+    <h2>Featured offers</h2>
+    <p class="section-sub">Gate closing soon. Seats are limited on every fare below.</p>
+  </div>
+  <div class="offers-grid" id="offersGrid"></div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="section gallery" id="gallery">
+  <div class="section-head">
+    <p class="eyebrow mono">// 04 — FIELD NOTES</p>
+    <h2>Image gallery</h2>
+    <p class="section-sub">Frames sent back from travelers currently in the air.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="section reviews" id="reviews">
+  <div class="section-head light">
+    <p class="eyebrow mono">// 05 — DEBRIEF</p>
+    <h2>Customer reviews</h2>
+  </div>
+
+  <div class="review-carousel">
+    <button class="review-nav prev" id="reviewPrev" aria-label="Previous review">‹</button>
+    <div class="review-track-wrap">
+      <div class="review-track" id="reviewTrack"></div>
+    </div>
+    <button class="review-nav next" id="reviewNext" aria-label="Next review">›</button>
+  </div>
+  <div class="review-dots" id="reviewDots"></div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-copy">
+      <p class="eyebrow mono">// 06 — MANIFEST</p>
+      <h2>We plan trips like flight engineers, not brochures.</h2>
+      <p>MERIDIAN started in 2016 with three backpackers and a spreadsheet of coordinates nobody could pronounce. Ten years on, we're still the people who read the fine print on a visa policy so you don't have to.</p>
+      <p>No stock itineraries. Every package on this page is rebuilt by a local partner before it reaches you — the flight times, the shoulder-season prices, and the one restaurant nobody puts in a guidebook.</p>
+      <div class="about-badges">
+        <div class="badge"><strong>10+</strong><span>Years operating</span></div>
+        <div class="badge"><strong>60</strong><span>Local partners</span></div>
+        <div class="badge"><strong>4.9★</strong><span>Average rating</span></div>
+      </div>
+      <a href="#contact" class="btn btn-outline">Talk to a trip designer</a>
+    </div>
+    <div class="about-visual">
+      <div class="passport-stamp stamp-1">DEPARTED</div>
+      <div class="passport-stamp stamp-2">MERIDIAN · EST 2016</div>
+      <div class="about-photo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section contact" id="contact">
+  <div class="section-head">
+    <p class="eyebrow mono">// 07 — CHECK-IN</p>
+    <h2>Plan your trip</h2>
+    <p class="section-sub">Tell us the coordinates. A trip designer replies within one business day.</p>
+  </div>
+
+  <div class="contact-grid">
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="cName">Full name</label>
+          <input type="text" id="cName" name="name" placeholder="Jordan Rivera">
+          <span class="form-error" id="err-cName"></span>
+        </div>
+        <div class="form-field">
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail" name="email" placeholder="jordan@email.com">
+          <span class="form-error" id="err-cEmail"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="cDest">Destination of interest</label>
+          <input type="text" id="cDest" name="destination" placeholder="Kyoto, Japan">
+        </div>
+        <div class="form-field">
+          <label for="cPhone">Phone (optional)</label>
+          <input type="tel" id="cPhone" name="phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="cMsg">Message</label>
+        <textarea id="cMsg" name="message" rows="5" placeholder="Tell us how many travelers, rough dates, and what kind of trip you're after."></textarea>
+        <span class="form-error" id="err-cMsg"></span>
+      </div>
+      <button type="submit" class="btn btn-primary" id="contactSubmit">
+        <span id="contactSubmitLabel">Send message</span>
+      </button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+
+    <div class="contact-side">
+      <div class="contact-card">
+        <h4>Studio</h4>
+        <p>14 Compass Street, Lucknow, Uttar Pradesh, India</p>
+      </div>
+      <div class="contact-card">
+        <h4>Reach us</h4>
+        <p>hello@meridian-travel.example<br>+91 522 400 1122</p>
+      </div>
+      <div class="contact-card">
+        <h4>Hours</h4>
+        <p>Mon–Sat, 10:00–19:00 IST</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="brand">
+        <span class="brand-mark">✈</span>
+        <span class="brand-text">MERIDIAN</span>
+      </a>
+      <p>Journeys planned with the precision of a flight manifest, and none of the small print left out.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram" class="social-btn">IG</a>
+        <a href="#" aria-label="Facebook" class="social-btn">FB</a>
+        <a href="#" aria-label="X / Twitter" class="social-btn">X</a>
+        <a href="#" aria-label="YouTube" class="social-btn">YT</a>
+        <a href="#" aria-label="Pinterest" class="social-btn">PN</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#offers">Offers</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#about">About us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h5>Newsletter</h5>
+      <p class="footer-note">Fare drops, once a month, no spam.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="you@email.com" id="newsletterEmail" required>
+        <button type="submit" aria-label="Subscribe">→</button>
+      </form>
+      <p class="form-note" id="newsletterNote"></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> MERIDIAN Travel Co. All rights reserved.</p>
+    <p class="mono">BOARDING PASS NO. MRD-2026-0726</p>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img src="" alt="" id="lightboxImg">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ===================== PACKAGE MODAL ===================== -->
+<div class="modal-backdrop" id="pkgModalBackdrop">
+  <div class="modal" id="pkgModal">
+    <button class="modal-close" id="pkgModalClose" aria-label="Close">✕</button>
+    <div class="modal-body" id="pkgModalBody"></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
